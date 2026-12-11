@@ -1,0 +1,19 @@
+<Project>
+  <Target Name="ValidateReportingBuild" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(ReportingBuildDirectory)' != '' And !Exists('$(ReportingBuildDirectory)\Telerik.Reporting.dll')"
+           Text="ReportingBuildDirectory must contain Telerik.Reporting.dll from a compatible feature build." />
+    <Error Condition="'$(ReportingBuildDirectory)' != '' And '$(MSBuildProjectName)' == 'ViewerService' And !Exists('$(ReportingBuildDirectory)\Telerik.Reporting.Services.AspNetCore.dll')"
+           Text="ReportingBuildDirectory must also contain the matching Telerik.Reporting.Services.AspNetCore.dll." />
+    <Error Condition="'$(ReportingBuildDirectory)' == '' And '$(TelerikReportingVersion)' == '20.2.26.1027'"
+           Text="This preview sample requires ReportingBuildDirectory. The published 20.2.26.1027 package does not contain ICancellableDataSource. See README.md." />
+  </Target>
+  <Target Name="UseLocalReportingAssemblies" AfterTargets="ResolvePackageAssets"
+          Condition="'$(ReportingBuildDirectory)' != ''">
+    <ItemGroup>
+      <ResolvedCompileFileDefinitions Remove="@(ResolvedCompileFileDefinitions)"
+          Condition="'%(Filename)' == 'Telerik.Reporting' Or '%(Filename)' == 'Telerik.Reporting.Services.AspNetCore'" />
+      <RuntimeCopyLocalItems Remove="@(RuntimeCopyLocalItems)"
+          Condition="'%(Filename)' == 'Telerik.Reporting' Or '%(Filename)' == 'Telerik.Reporting.Services.AspNetCore'" />
+    </ItemGroup>
+  </Target>
+</Project>

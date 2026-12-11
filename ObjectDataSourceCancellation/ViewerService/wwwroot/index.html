@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cars Data Retrieval Cancellation</title>
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/themes/14.5.0/meridian/meridian-main.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/api/reports/resources/js/telerikReportViewer"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 16px; }
+        #reportViewer { position: absolute; top: 150px; bottom: 16px; left: 16px; right: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Cars Data Retrieval Cancellation</h1>
+    <p>Retrieval includes a 30-second simulated delay. Wait for the server's
+        <code>started</code> message, then select <strong>Stop</strong> in the viewer toolbar.
+        Select <strong>Refresh</strong> to start again, or wait to display all seven cars.</p>
+    <div id="reportViewer">Loading the report viewer...</div>
+    <script>
+        $(function () {
+            $("#reportViewer").telerik_ReportViewer({
+                serviceUrl: "/api/reports",
+                reportSource: {
+                    report: "Cars.trdp",
+                    parameters: { RunId: crypto.randomUUID() }
+                },
+                viewMode: telerikReportViewer.ViewModes.INTERACTIVE,
+                scaleMode: telerikReportViewer.ScaleModes.FIT_PAGE_WIDTH,
+                sendEmail: { enabled: false }
+            });
+        });
+    </script>
+</body>
+</html>
