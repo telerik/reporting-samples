@@ -2,18 +2,17 @@
 
 This preview sample demonstrates cooperative cancellation in an ObjectDataSource business object. An ASP.NET Core Reporting REST Service hosts the text-only `Cars.trdp` report in the HTML5 Report Viewer.
 
-> **Preview requirement:** Use a compatible local Telerik Reporting build that contains `ICancellableDataSource` and the REST engine's periodic cancellation check. A public package containing both changes has not been established. The published `20.2.26.1027` and `20.3.26.1110` engine assemblies inspected for this example do not contain the interface.
+> **Preview requirement:** This sample uses Telerik Reporting `20.3.26.1211` packages from a local NuGet feed. Their public availability has not been established.
 
 ## Prerequisites
 
 Prepare the following prerequisites:
 
 - Windows and the .NET 10 SDK. This example was validated on Windows.
-- A Telerik Reporting license and access to the Telerik NuGet feed, or the required cached packages. Configure licensing and feed credentials outside the repository.
-- A **matching monolithic build** of `Telerik.Reporting.dll` and `Telerik.Reporting.Services.AspNetCore.dll` from the feature sources. Place both assemblies in one directory. Do not mix the local engine with a published REST adapter or use the split development assemblies.
+- A Telerik Reporting license. Configure licensing outside the repository.
+- A NuGet feed containing `Telerik.Reporting` and `Telerik.Reporting.Services.AspNetCore` version `20.3.26.1211`. On the development machine, the `TelerikLocalPackages` feed points to `C:\TelerikLocalPackages`. The packages are not included in this repository.
+- Access to NuGet.org for the packages' other dependencies, or the required cached dependencies.
 - Internet access for the viewer's jQuery and Kendo theme assets. The viewer script itself comes from the REST Service.
-
-The local build must embed the matching HTML5 viewer resources and use the normal merged-engine build configuration. The sample does not patch or build the product repository.
 
 ## Projects
 
@@ -42,16 +41,21 @@ The TRDP contains the layout and data-source configuration, not the business-obj
 
 ## Building and Running
 
-From this sample directory, set the path to the compatible local build and build the solution:
+If the local package directory is not yet a registered NuGet source, register it once:
 
 ```powershell
-$buildDirectory = 'C:\Builds\ReportingCancellation'
-dotnet build .\ObjectDataSourceCancellation.sln "-p:ReportingBuildDirectory=$buildDirectory"
+dotnet nuget add source C:\TelerikLocalPackages --name TelerikLocalPackages
 ```
 
-In local-preview mode, `Directory.Build.targets` replaces only the engine and REST adapter package assemblies with the local assemblies. It retains the packages' transitive dependencies. The default `TelerikReportingVersion` value, `20.2.26.1027`, supplies the dependency baseline; it does **not** identify a released version with cancellation support.
+Use `dotnet nuget list source` to check existing sources and avoid registering the same name twice. On another machine, use the directory that contains the same packages.
 
-If the compatible build needs a different dependency baseline, pass `-p:TelerikReportingVersion=<matching-version>` as well. Keep the native dependencies and managed dependencies compatible with the supplied build.
+From this sample directory, restore and build the solution:
+
+```powershell
+dotnet build .\ObjectDataSourceCancellation.sln
+```
+
+`Directory.Build.props` pins both Telerik Reporting package references to `20.3.26.1211` by default. No manually built product assemblies or assembly overrides are required.
 
 Start the already-built service and capture its output:
 
@@ -113,7 +117,7 @@ The REST checks wait for the data-source start message, cancel one document, con
 
 ## Publication Gate
 
-Before distributing a package-only sample, identify a public version with both changes, set `TelerikReportingVersion` to that version, and repeat the checks without `ReportingBuildDirectory`. The current default build intentionally fails without a local build directory instead of compiling against an engine that lacks the interface.
+Before distributing the sample, confirm that version `20.3.26.1211` is publicly available, or update the package version to a public release with both changes and repeat the checks.
 
 Do not publish the accompanying KB as generally available until that version and the final public sample location are confirmed.
 
