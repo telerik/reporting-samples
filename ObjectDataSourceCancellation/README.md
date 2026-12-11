@@ -57,6 +57,8 @@ dotnet build .\ObjectDataSourceCancellation.sln
 
 `Directory.Build.props` pins both Telerik Reporting package references to `20.3.26.1211` by default. No manually built product assemblies or assembly overrides are required.
 
+The viewer script URL in `ViewerService\wwwroot\index.html` includes the same version. Update the URL whenever you change `TelerikReportingVersion`. If the browser displays a viewer and service version mismatch after an upgrade, reload the page with `Ctrl+F5` to discard cached assets.
+
 Start the already-built service and capture its output:
 
 ```powershell
