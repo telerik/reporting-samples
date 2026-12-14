@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition="'$(MSBuildProjectName)' != 'CarsLibrary' And '$(MSBuildProjectName)' != 'ViewerService.Framework'">net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <TelerikReportingVersion Condition="'$(TelerikReportingVersion)' == ''">20.3.26.1211</TelerikReportingVersion>

@@ -1,6 +1,6 @@
 # Canceling Cars Data Retrieval
 
-This preview sample demonstrates cooperative cancellation in an ObjectDataSource business object. An ASP.NET Core Reporting REST Service hosts the text-only `Cars.trdp` report in the HTML5 Report Viewer.
+This preview sample demonstrates cooperative cancellation in an ObjectDataSource business object. An ASP.NET Core or .NET Framework Reporting REST Service hosts the text-only `Cars.trdp` report in the HTML5 Report Viewer.
 
 > **Preview requirement:** This sample uses Telerik Reporting `20.3.26.1211` packages from a local NuGet feed. Their public availability has not been established.
 
@@ -9,6 +9,7 @@ This preview sample demonstrates cooperative cancellation in an ObjectDataSource
 Prepare the following prerequisites:
 
 - Windows and the .NET 10 SDK. This example was validated on Windows.
+- The .NET Framework 4.8 developer pack to build and run the Framework host.
 - A Telerik Reporting license. Configure licensing outside the repository.
 - A NuGet feed containing `Telerik.Reporting` and `Telerik.Reporting.Services.AspNetCore` version `20.3.26.1211`. On the development machine, the `TelerikLocalPackages` feed points to `C:\TelerikLocalPackages`. The packages are not included in this repository.
 - Access to NuGet.org for the packages' other dependencies, or the required cached dependencies.
@@ -18,8 +19,9 @@ Prepare the following prerequisites:
 
 The solution contains these projects:
 
-- `CarsLibrary`: The seven Cars records and cancel-aware business object.
-- `ViewerService`: The Reporting REST Service, `Reports\Cars.trdp`, a resolver restricted to that report, and an HTML5 viewer.
+- `CarsLibrary`: The seven Cars records and cancel-aware business object, built for .NET 10 and .NET Framework 4.8.
+- `ViewerService`: The ASP.NET Core Reporting REST Service, `Reports\Cars.trdp`, a resolver restricted to that report, and an HTML5 viewer.
+- `ViewerService.Framework`: The .NET Framework 4.8 Web API REST Service. It uses the same report, viewer, and business-object source.
 - `Tests`: Focused executable checks for the packaged report, retrieval, and cancellation.
 
 `Tests\Verify-RestCancellation.ps1` verifies cancellation through the actual REST endpoints and checks the rendered Cars content.
@@ -69,6 +71,20 @@ dotnet run --project .\ViewerService --no-build 2>&1 |
 
 Open `http://127.0.0.1:5267`. The service listens only on loopback by default and is a development example, not a production hosting configuration.
 
+### Running the .NET Framework Host
+
+After you build the solution, run the Framework host from the sample directory:
+
+```powershell
+$serviceLog = Join-Path $env:TEMP 'cars-cancellation-framework-service.log'
+.\ViewerService.Framework\bin\Debug\net48\ViewerService.Framework.exe 2>&1 |
+    Tee-Object -FilePath $serviceLog
+```
+
+Open `http://localhost:5268`. The console application uses OWIN self-hosting and binds to localhost. Press `Enter` in the console to stop it. If Windows denies access to the URL, configure the required HTTP URL reservation for the current user or run the host with appropriate permissions.
+
+In Visual Studio, set `ViewerService.Framework` as the startup project to run the .NET Framework sample. Set `ViewerService` as the startup project to run the .NET 10 sample.
+
 ## Reproducing Cancellation
 
 Use the following procedure to verify the behavior:
@@ -113,6 +129,13 @@ With the service still running and its output captured, run the REST checks in a
 ```powershell
 $serviceLog = Join-Path $env:TEMP 'cars-cancellation-service.log'
 .\Tests\Verify-RestCancellation.ps1 -ServiceLogPath $serviceLog
+```
+
+For the .NET Framework host, use its service URL and log path:
+
+```powershell
+$serviceLog = Join-Path $env:TEMP 'cars-cancellation-framework-service.log'
+.\Tests\Verify-RestCancellation.ps1 -ServiceUrl 'http://localhost:5268' -ServiceLogPath $serviceLog
 ```
 
 The REST checks wait for the data-source start message, cancel one document, confirm its cancellation message, and verify that an independent document still renders all seven cars. A fresh document must also succeed after cancellation. The script uses unique parameter values and `useCache: false` to prevent cached results from bypassing retrieval.
