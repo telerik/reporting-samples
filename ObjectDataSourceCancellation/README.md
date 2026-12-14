@@ -2,7 +2,7 @@
 
 This preview sample demonstrates cooperative cancellation in an ObjectDataSource business object. An ASP.NET Core or .NET Framework Reporting REST Service hosts the text-only `Cars.trdp` report in the HTML5 Report Viewer.
 
-> **Preview requirement:** This sample uses Telerik Reporting `20.3.26.1211` packages from a local NuGet feed. Their public availability has not been established.
+> **Package requirement:** This sample uses Telerik Reporting `20.3.26.1216` packages. Their public availability has not been established.
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ Prepare the following prerequisites:
 - Windows and the .NET 10 SDK. This example was validated on Windows.
 - The .NET Framework 4.8 developer pack to build and run the Framework host.
 - A Telerik Reporting license. Configure licensing outside the repository.
-- A NuGet feed containing `Telerik.Reporting` and `Telerik.Reporting.Services.AspNetCore` version `20.3.26.1211`. On the development machine, the `TelerikLocalPackages` feed points to `C:\TelerikLocalPackages`. The packages are not included in this repository.
+- A NuGet feed containing `Telerik.Reporting`, `Telerik.Reporting.Services.AspNetCore`, and `Telerik.Reporting.Services.WebApi` version `20.3.26.1216`. On the development machine, the `TelerikLocalPackages` feed points to `C:\TelerikLocalPackages`. The packages are not included in this repository.
 - Access to NuGet.org for the packages' other dependencies, or the required cached dependencies.
 - Internet access for the viewer's jQuery and Kendo theme assets. The viewer script itself comes from the REST Service.
 
@@ -57,7 +57,7 @@ From this sample directory, restore and build the solution:
 dotnet build .\ObjectDataSourceCancellation.sln
 ```
 
-`Directory.Build.props` pins both Telerik Reporting package references to `20.3.26.1211` by default. No manually built product assemblies or assembly overrides are required.
+`Directory.Build.props` pins the Telerik Reporting package references to `20.3.26.1216` by default. No manually built product assemblies or assembly overrides are required.
 
 The viewer script URL in `ViewerService\wwwroot\index.html` includes the same version. Update the URL whenever you change `TelerikReportingVersion`. If the browser displays a viewer and service version mismatch after an upgrade, reload the page with `Ctrl+F5` to discard cached assets.
 
@@ -142,7 +142,7 @@ The REST checks wait for the data-source start message, cancel one document, con
 
 ## Publication Gate
 
-Before distributing the sample, confirm that version `20.3.26.1211` is publicly available, or update the package version to a public release with both changes and repeat the checks.
+Before distributing the sample, confirm that version `20.3.26.1216` is publicly available, or update the package version to a public release with both changes and repeat the checks.
 
 Do not publish the accompanying KB as generally available until that version and the final public sample location are confirmed.
 
