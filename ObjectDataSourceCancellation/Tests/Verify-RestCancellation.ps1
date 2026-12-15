@@ -35,6 +35,13 @@ function Test-Log([string] $Message) {
     (Get-Content -LiteralPath $ServiceLogPath -Raw).Contains($Message)
 }
 
+function Assert-SingleLog([string] $Message) {
+    $count = [regex]::Matches((Get-Content -LiteralPath $ServiceLogPath -Raw), [regex]::Escape($Message)).Count
+    if ($count -ne 1) {
+        throw "Expected one '$Message' log entry, but found $count."
+    }
+}
+
 function Start-Document {
     $runId = [Guid]::NewGuid().ToString()
     $instance = Invoke-Api POST "clients/$clientId/instances" @{
@@ -77,7 +84,7 @@ try {
     $client = Invoke-Api POST 'clients' @{}
     $clientId = $client.clientId
     $canceled = Start-Document
-    Wait-Until { Test-Log "Cars retrieval $($canceled.RunId): started" } 20 'Retrieval did not start.'
+    Wait-Until { Test-Log "Cars retrieval $($canceled.RunId): loaded Honda NSX GT (1/7)" } 20 'The first car was not retrieved.'
 
     $independent = Start-Document
     Wait-Until { Test-Log "Cars retrieval $($independent.RunId): started" } 20 'Independent retrieval did not start.'
@@ -87,9 +94,15 @@ try {
     if (Test-Log "Cars retrieval $($canceled.RunId): completed") {
         throw 'The canceled retrieval incorrectly completed.'
     }
+    if (Test-Log "Cars retrieval $($canceled.RunId): loaded Lotus Exige") {
+        throw 'The canceled retrieval loaded all cars.'
+    }
+    Assert-SingleLog "Cars retrieval $($canceled.RunId): loaded Honda NSX GT (1/7)"
+    Assert-SingleLog "Cars retrieval $($canceled.RunId): canceled."
     Write-Output 'PASS: REST DELETE canceled work inside the data source.'
 
     Assert-CarsDocument $independent
+    Assert-SingleLog "Cars retrieval $($independent.RunId): completed (7 rows)."
     Write-Output 'PASS: The independent report completed with all seven cars.'
 
     $fresh = Start-Document

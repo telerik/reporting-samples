@@ -11,7 +11,6 @@ public static class Program
 {
     public static void Main()
     {
-        Trace.Listeners.Add(new ConsoleTraceListener());
         Trace.AutoFlush = true;
 
         const string address = "http://localhost:5268/";

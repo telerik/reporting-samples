@@ -89,8 +89,8 @@ In Visual Studio, set `ViewerService.Framework` as the startup project to run th
 
 Use the following procedure to verify the behavior:
 
-1. Open the viewer and wait for `Cars retrieval <run-id>: started (instance <instance-id>).` in the server output.
-2. Select **Stop** in the viewer toolbar before the 30-second delay finishes.
+1. Open the viewer and watch the server output for `Cars retrieval <run-id>: loaded Honda NSX GT (1/7)` and the elapsed times.
+2. Select **Stop** in the viewer toolbar before all seven cars load.
 3. Confirm that the server reports `Cars retrieval <run-id>: canceled.` rather than `completed (7 rows).`.
 4. Select **Refresh** and allow retrieval to finish. Confirm that the report displays Honda, Nissan, BMW, Mazda, Audi, Renault, and Lotus.
 
@@ -108,7 +108,7 @@ The example follows this flow:
 4. The engine has assigned that token to the business object's `ICancellableDataSource.CancellationToken` property before it invokes `GetCars`.
 5. The token's wait handle wakes the simulated retrieval wait. `ThrowIfCancellationRequested` throws `OperationCanceledException`. The sample logs the cancellation and rethrows the exception.
 
-The 30-second wait is simulated I/O, not a Reporting timeout. Replace the wait with data-access logic that observes the same token. Do not use `Thread.Sleep`, suppress the cancellation exception, or return an empty list to signal cancellation.
+Each car has a three-second simulated I/O wait, not a Reporting timeout. The iterator logs each car, its retrieval time, and the total elapsed time before it yields the car. Cancellation logs the number of cars loaded and the elapsed time. The report viewer may not display partial results while the report processes the sequence. Replace the wait with data-access logic that observes the same token. Do not use `Thread.Sleep`, suppress the cancellation exception, or return an empty list to signal cancellation.
 
 The sample deliberately uses synchronous retrieval. An asynchronous version encountered a runtime task-type validation error on successful completion in the inspected local build; no product validation rules were bypassed to make this example work.
 
@@ -138,7 +138,7 @@ $serviceLog = Join-Path $env:TEMP 'cars-cancellation-framework-service.log'
 .\Tests\Verify-RestCancellation.ps1 -ServiceUrl 'http://localhost:5268' -ServiceLogPath $serviceLog
 ```
 
-The REST checks wait for the data-source start message, cancel one document, confirm its cancellation message, and verify that an independent document still renders all seven cars. A fresh document must also succeed after cancellation. The script uses unique parameter values and `useCache: false` to prevent cached results from bypassing retrieval.
+The REST checks wait for the first car, cancel one document, confirm its cancellation message, and verify that an independent document still renders all seven cars. A fresh document must also succeed after cancellation. The script uses unique parameter values and `useCache: false` to prevent cached results from bypassing retrieval.
 
 ## Publication Gate
 
