@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\CarsLibrary\CarsLibrary.csproj" />
+    <PackageReference Include="Telerik.Reporting.Services.AspNetCore" Version="$(TelerikReportingVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\Cars.trdp" CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CarsLibrary\CarsLibrary.csproj" />
+    <None Include="..\ViewerService\Reports\Cars.trdp" Link="Reports\Cars.trdp"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
