@@ -1,0 +1,5 @@
+body { font-family: sans-serif; margin: 1.5rem; }
+li { margin: 0.5rem 0; }
+li label { margin-right: 0.75rem; }
+#message { color: #a00000; }
+#reportViewer { position: relative; width: 100%; height: 70vh; }
