@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordered report blocks with TRDX</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@progress/kendo-theme-default@14.6.0/dist/default-main.css">
+  <link rel="stylesheet" href="site.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="/api/reports/resources/js/telerikReportViewer"></script>
+</head>
+<body>
+  <main>
+    <h1>Ordered report blocks with TRDX</h1>
+    <p>Select blocks and move them into order. The report updates automatically.</p>
+    <ol id="blocks">
+      <li data-type="Invoice"><label><input type="checkbox" checked> Invoice</label> <label>Label <input class="label" maxlength="100" value="Order A-100"></label> <button type="button" class="up">Move up</button><button type="button" class="down">Move down</button></li>
+      <li data-type="Dashboard"><label><input type="checkbox" checked> Dashboard</label> <label>Label <input class="label" maxlength="100" value="Quarterly overview"></label> <button type="button" class="up">Move up</button><button type="button" class="down">Move down</button></li>
+    </ol>
+    <p id="message" role="alert"></p>
+    <div id="reportViewer">Loading report viewer...</div>
+  </main>
+  <script src="site.js"></script>
+</body>
+</html>

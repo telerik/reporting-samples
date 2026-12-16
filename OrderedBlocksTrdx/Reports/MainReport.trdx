@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="6.5in" Name="MainReport" xmlns="http://schemas.telerik.com/reporting/2026/3.1">
+  <DataSources>
+    <JsonDataSource Name="blocksData">
+      <Source>
+        <String>W3sicmVwb3J0VHlwZSI6Ikludm9pY2UiLCJsYWJlbCI6Ik9yZGVyIEEtMTAwIn0seyJyZXBvcnRUeXBlIjoiRGFzaGJvYXJkIiwibGFiZWwiOiJRdWFydGVybHkgb3ZlcnZpZXcifV0=</String>
+      </Source>
+    </JsonDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="1in" Name="detailSection1">
+      <Items>
+        <List DataSource="blocksData" Width="6.5in" Height="1in" Left="0in" Top="0in" Name="listBlocks">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <SubReport Width="6.5in" Height="1in" Left="0in" Top="0in" Name="subBlock">
+                    <ReportSource>
+                      <UriReportSource Uri="Invoice.trdx">
+                        <Parameters>
+                          <Parameter Name="Label">
+                            <Value>
+                              <String>= Fields.label</String>
+                            </Value>
+                          </Parameter>
+                        </Parameters>
+                      </UriReportSource>
+                    </ReportSource>
+                    <Bindings>
+                      <Binding Path="ReportSource.Uri" Expression="= IIf(Fields.reportType = &quot;Dashboard&quot;, &quot;Dashboard.trdx&quot;, &quot;Invoice.trdx&quot;)" />
+                    </Bindings>
+                  </SubReport>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="6.5in" />
+            </Columns>
+            <Rows>
+              <Row Height="1in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="blockRows">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="column" />
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="DataSource.Source" Expression="= Parameters.Blocks.Value" />
+          </Bindings>
+        </List>
+      </Items>
+    </DetailSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False">
+    <Margins>
+      <MarginsU Left="1in" Right="1in" Top="1in" Bottom="1in" />
+    </Margins>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="Blocks" Text="Blocks">
+      <Value>
+        <String>[{"reportType":"Invoice","label":"Order A-100"},{"reportType":"Dashboard","label":"Quarterly overview"}]</String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>
