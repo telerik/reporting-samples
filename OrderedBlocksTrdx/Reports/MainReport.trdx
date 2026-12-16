@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Report Width="6.5in" Name="MainReport" xmlns="http://schemas.telerik.com/reporting/2023/3.0">
+<Report Width="6.5in" Name="MainReport" xmlns="http://schemas.telerik.com/reporting/2026/3.1">
   <DataSources>
     <JsonDataSource Name="blocksData">
       <Source>
@@ -7,17 +7,10 @@
       </Source>
     </JsonDataSource>
   </DataSources>
-  <ReportParameters>
-    <ReportParameter Name="Blocks" Text="Blocks" Type="String" Visible="False">
-      <Value>
-        <String>[{"reportType":"Invoice","label":"Order A-100"},{"reportType":"Dashboard","label":"Quarterly overview"}]</String>
-      </Value>
-    </ReportParameter>
-  </ReportParameters>
   <Items>
     <DetailSection Height="1in" Name="detailSection1">
       <Items>
-        <List DataSourceName="blocksData" Width="6.5in" Height="1in" Name="listBlocks">
+        <List DataSource="blocksData" Width="6.5in" Height="1in" Left="0in" Top="0in" Name="listBlocks">
           <Body>
             <Cells>
               <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
@@ -71,4 +64,11 @@
       <MarginsU Left="1in" Right="1in" Top="1in" Bottom="1in" />
     </Margins>
   </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="Blocks" Text="Blocks">
+      <Value>
+        <String>[{"reportType":"Invoice","label":"Order A-100"},{"reportType":"Dashboard","label":"Quarterly overview"}]</String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
 </Report>

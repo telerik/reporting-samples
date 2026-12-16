@@ -5,8 +5,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Telerik.Reporting.Services.AspNetCore" Version="20.0.26.211" />
-    <PackageReference Include="Telerik.Reporting.WebServiceDataSource" Version="20.0.26.211" />
+    <PackageReference Include="Telerik.Reporting.Services.AspNetCore" Version="20.3.26.1216" />
+    <PackageReference Include="Telerik.Reporting.WebServiceDataSource" Version="20.3.26.1216" />
     <None Update="Reports\**\*.trdx" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
