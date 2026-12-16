@@ -89,7 +89,12 @@ public sealed class BlocksReport : Report
             _ => throw new ArgumentException($"Unknown block type: {reportType}", nameof(reportType))
         };
         var source = new InstanceReportSource { ReportDocument = report };
-        source.Parameters.Add("Label", label);
+        // Parameter values that start with "=" are expressions. The engine evaluates
+        // the mapping, and the child report evaluates the result again, so wrap
+        // the label in two quoted string literals.
+        source.Parameters.Add("Label", ToLiteralExpression(ToLiteralExpression(label)));
         return source;
     }
+
+    static string ToLiteralExpression(string text) => "=\"" + text.Replace("\"", "\"\"") + "\"";
 }

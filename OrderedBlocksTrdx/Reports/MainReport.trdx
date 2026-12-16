@@ -21,7 +21,7 @@
                         <Parameters>
                           <Parameter Name="Label">
                             <Value>
-                              <String>= Fields.label</String>
+                              <String>= "=""" + Replace(Fields.label, """", """""") + """"</String>
                             </Value>
                           </Parameter>
                         </Parameters>
