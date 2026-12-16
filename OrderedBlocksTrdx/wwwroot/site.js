@@ -34,6 +34,14 @@ $(function () {
 
     list.addEventListener("change", refresh);
 
+    // Commit a label on Enter; leaving the input fires the change event once.
+    list.addEventListener("keydown", event => {
+        if (event.key === "Enter" && event.target.classList.contains("label")) {
+            event.preventDefault();
+            event.target.blur();
+        }
+    });
+
     $("#reportViewer").telerik_ReportViewer({
         serviceUrl: "/api/reports/",
         reportSource: reportSource(),
