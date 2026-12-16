@@ -12,12 +12,11 @@
 <body>
   <main>
     <h1>Ordered report blocks</h1>
-    <p>Select blocks, move them into order, then update the report.</p>
+    <p>Select blocks and move them into order. The report updates automatically.</p>
     <ol id="blocks">
-      <li data-type="Invoice"><label><input type="checkbox" checked> Invoice</label> <label>Label <input class="label" maxlength="100" value="Order A-100"></label> <button type="button" class="up">Move up</button> <button type="button" class="down">Move down</button></li>
-      <li data-type="Dashboard"><label><input type="checkbox" checked> Dashboard</label> <label>Label <input class="label" maxlength="100" value="Quarterly overview"></label> <button type="button" class="up">Move up</button> <button type="button" class="down">Move down</button></li>
+      <li data-type="Invoice"><label><input type="checkbox" checked> Invoice</label> <label>Label <input class="label" maxlength="100" value="Order A-100"></label> <button type="button" class="up">Move up</button><button type="button" class="down">Move down</button></li>
+      <li data-type="Dashboard"><label><input type="checkbox" checked> Dashboard</label> <label>Label <input class="label" maxlength="100" value="Quarterly overview"></label> <button type="button" class="up">Move up</button><button type="button" class="down">Move down</button></li>
     </ol>
-    <button id="update" type="button">Update report</button>
     <p id="message" role="alert"></p>
     <div id="reportViewer">Loading report viewer...</div>
   </main>

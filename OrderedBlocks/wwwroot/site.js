@@ -9,7 +9,16 @@ $(function () {
     }
 
     function reportSource() {
-        return { report: JSON.stringify({ blocks: selection() }), parameters: {} };
+        return { report: "BlocksReport", parameters: { Blocks: JSON.stringify(selection()) } };
+    }
+
+    function refresh() {
+        if (selection().length === 0) {
+            message.textContent = "Select at least one block.";
+            return;
+        }
+        message.textContent = "";
+        $("#reportViewer").data("telerik_ReportViewer").reportSource(reportSource());
     }
 
     list.addEventListener("click", event => {
@@ -17,9 +26,13 @@ $(function () {
         if (!row) return;
         if (event.target.classList.contains("up") && row.previousElementSibling)
             list.insertBefore(row, row.previousElementSibling);
-        if (event.target.classList.contains("down") && row.nextElementSibling)
+        else if (event.target.classList.contains("down") && row.nextElementSibling)
             list.insertBefore(row.nextElementSibling, row);
+        else return;
+        refresh();
     });
+
+    list.addEventListener("change", refresh);
 
     $("#reportViewer").telerik_ReportViewer({
         serviceUrl: "/api/reports/",
@@ -27,14 +40,5 @@ $(function () {
         viewMode: telerikReportViewer.ViewModes.INTERACTIVE,
         scaleMode: telerikReportViewer.ScaleModes.SPECIFIC,
         scale: 1.0
-    });
-
-    document.getElementById("update").addEventListener("click", () => {
-        if (selection().length === 0) {
-            message.textContent = "Select at least one block.";
-            return;
-        }
-        message.textContent = "";
-        $("#reportViewer").data("telerik_ReportViewer").reportSource(reportSource());
     });
 });

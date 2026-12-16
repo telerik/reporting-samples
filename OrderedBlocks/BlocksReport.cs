@@ -1,24 +1,39 @@
+using System.Text.Json;
 using Telerik.Reporting;
 using Telerik.Reporting.Drawing;
 
 namespace OrderedBlocks;
 
+public sealed record BlockSelection(string ReportType, string Label);
+
 public sealed class BlocksReport : Report
 {
-    public BlocksReport(IReadOnlyList<BlockSelection> blocks)
+    public const string ReportId = "BlocksReport";
+
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+
+    public BlocksReport()
     {
-        Name = "BlocksReport";
+        Name = ReportId;
         Width = Unit.Inch(6.5);
+        ReportParameters.Add(new ReportParameter
+        {
+            Name = "Blocks",
+            Type = ReportParameterType.String,
+            Visible = false,
+            Value = """[{"reportType":"Invoice","label":"Order A-100"},{"reportType":"Dashboard","label":"Quarterly overview"}]"""
+        });
+
         var detail = new DetailSection { Name = "detail", Height = Unit.Inch(1) };
         Items.Add(detail);
 
         var list = new Telerik.Reporting.List
         {
             Name = "listBlocks",
-            DataSource = blocks.Select((block, index) => new BlockRow(index, block.ReportType, block.Label)).ToArray(),
             Size = new SizeU(Unit.Inch(6.5), Unit.Inch(1))
         };
-        list.Sortings.Add(new Sorting("= Fields.Position", SortDirection.Asc));
+        // The List keeps the order of the parsed array, so no sorting is needed.
+        list.Bindings.Add(new Binding("DataSource", "= ParseBlocks(Parameters.Blocks.Value)"));
         list.Body.Columns.Add(new TableBodyColumn(Unit.Inch(6.5)));
         list.Body.Rows.Add(new TableBodyRow(Unit.Inch(1)));
         list.ColumnGroups.Add(new TableGroup { Name = "column" });
@@ -36,6 +51,35 @@ public sealed class BlocksReport : Report
         detail.Items.Add(list);
     }
 
+    public static BlockSelection[] ParseBlocks(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json) || json.Length > 4096)
+            throw new ArgumentException("The Blocks parameter must be a JSON array of at most 4096 characters.", nameof(json));
+
+        BlockSelection[]? blocks;
+        try
+        {
+            blocks = JsonSerializer.Deserialize<BlockSelection[]>(json, JsonOptions);
+        }
+        catch (JsonException ex)
+        {
+            throw new ArgumentException("The Blocks parameter must contain a valid JSON array.", nameof(json), ex);
+        }
+
+        if (blocks is null || blocks.Length is < 1 or > 10)
+            throw new ArgumentException("Select between 1 and 10 blocks.", nameof(json));
+
+        foreach (var block in blocks)
+        {
+            if (block is null || (block.ReportType != "Invoice" && block.ReportType != "Dashboard"))
+                throw new ArgumentException("Each block must have a known report type: Invoice or Dashboard.", nameof(json));
+            if (block.Label is null || block.Label.Length > 100)
+                throw new ArgumentException("Each block needs a label of at most 100 characters.", nameof(json));
+        }
+
+        return blocks;
+    }
+
     public static ReportSource CreateBlockReport(string reportType, string label)
     {
         Report report = reportType switch
@@ -48,6 +92,4 @@ public sealed class BlocksReport : Report
         source.Parameters.Add("Label", label);
         return source;
     }
-
-    public sealed record BlockRow(int Position, string ReportType, string Label);
 }
